@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 const RootLayout = ({ children }: LayoutProps<"/">) => {
   return (
-    <html lang="en" className="dark">
+    <html lang="en">
       <body className={`bg-background ${poppins.className} text-foreground`}>
         {children}
       </body>

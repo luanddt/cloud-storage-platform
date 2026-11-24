@@ -16,10 +16,11 @@
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
   --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
+  --muted-foreground: #a3b2c7;
   --accent: oklch(0.97 0 0);
   --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
+  --shadow-field: 0 10px 30px 0 rgba(66, 71, 97, 0.1);
+  --destructive: #b80000;
   --border: oklch(0.922 0 0);
   --input: oklch(0.922 0 0);
   --ring: oklch(0.708 0 0);
@@ -28,7 +29,7 @@
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
+  --radius: 0.25rem;
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
   --sidebar-primary: oklch(0.205 0 0);
@@ -42,6 +43,9 @@
 .dark {
   --background: #09090b;
   --foreground: #fafafa;
+  --shadow-field:
+    0 10px 30px 0 rgba(66, 71, 97, 0.18),
+    0 2px 8px rgba(255, 255, 255, 0.025);
   --card: oklch(0.205 0 0);
   --card-foreground: oklch(0.985 0 0);
   --popover: oklch(0.205 0 0);
@@ -87,6 +91,7 @@
   --color-chart-3: var(--chart-3);
   --color-chart-2: var(--chart-2);
   --color-chart-1: var(--chart-1);
+  --shadow-field: var(--shadow-field);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -103,6 +108,8 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
+  --radius-8: calc(var(--radius) * 2);
+  --radius-12: calc(var(--radius) * 3);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -128,6 +135,26 @@
   @apply text-[46px] leading-14 font-bold;
 }
 
+@utility h1-34 {
+  @apply text-[34px] leading-10.5 font-bold;
+}
+
+@utility subtitle {
+  @apply text-[14px] leading-5 font-semibold;
+}
+
 @utility body-1 {
   @apply text-[16px] leading-6 font-normal;
+}
+
+@utility body-2 {
+  @apply text-[14px] leading-5 font-normal;
+}
+
+@utility button {
+  @apply text-[15px] leading-5 font-semibold;
+}
+
+@utility caption {
+  @apply text-[12px] leading-4 font-normal;
 }
