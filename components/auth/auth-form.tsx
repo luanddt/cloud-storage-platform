@@ -18,6 +18,7 @@ import {
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
+import { createAccount, login } from "@/lib/actions/user.actions";
 import { AuthFormProps, AuthMode } from "@/types";
 
 const authFormSchema = (formMode: AuthMode) => {
@@ -35,7 +36,8 @@ const authFormSchema = (formMode: AuthMode) => {
 
 const AuthForm = ({ mode }: AuthFormProps) => {
   const [isLoading, setIsLoading] = useState(false);
-  const [errorMessage, setErrorMessage] = useState("");
+  const [error, setError] = useState("");
+  const [accountId, setAccountId] = useState(null);
 
   const formSchema = authFormSchema(mode);
   const form = useForm<z.infer<typeof formSchema>>({
@@ -47,7 +49,28 @@ const AuthForm = ({ mode }: AuthFormProps) => {
   });
 
   const onSubmit = async (data: z.infer<typeof formSchema>) => {
-    console.log(data);
+    try {
+      setIsLoading(true);
+      setError("");
+
+      const user =
+        mode === "create-account"
+          ? await createAccount({
+              fullName: data.fullName || "",
+              email: data.email,
+            })
+          : await login({ email: data.email });
+
+      setAccountId(user.accountId);
+    } catch {
+      setError(
+        mode === "create-account"
+          ? "Failed to create account. Please try again."
+          : "Failed to login. Please try again.",
+      );
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -133,10 +156,8 @@ const AuthForm = ({ mode }: AuthFormProps) => {
           </p>
         </Button>
 
-        {errorMessage && (
-          <p className="caption text-destructive text-center">
-            *{errorMessage}
-          </p>
+        {error && (
+          <p className="caption text-destructive text-center">*{error}</p>
         )}
 
         <div className="flex-center gap-1">
